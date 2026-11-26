@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wiki & Guias RubinOT</title>
+  <style>
+    /* VARIABLES (DARK THEME DEFAULT) */
+    :root {
+      --bg-color: #121418;
+      --card-bg: #1e222b;
+      --card-border: #2e3440;
+      --text-main: #e5e9f0;
+      --text-muted: #9aa5b5;
+      --primary: #5e81ac;
+      --primary-hover: #81a1c1;
+      --accent: #ebcb8b;
+      --code-bg: #17191e;
+      --sidebar-bg: #191c23;
+    }
+
+    /* LIGHT THEME (SOFT - NO FLASHBANG) */
+    [data-theme="light"] {
+      --bg-color: #eef2f7;
+      --card-bg: #ffffff;
+      --card-border: #d8dee9;
+      --text-main: #2e3440;
+      --text-muted: #4c566a;
+      --primary: #4c566a;
+      --primary-hover: #3b4252;
+      --accent: #d08770;
+      --code-bg: #e5e9f0;
+      --sidebar-bg: #e5e9f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background-color: var(--bg-color); color: var(--text-main); display: flex; flex-direction: column; min-height: 100vh; transition: background 0.2s, color 0.2s; }
+
+    /* HEADER */
+    header { background-color: var(--sidebar-bg); border-bottom: 1px solid var(--card-border); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { font-size: 1.4rem; color: var(--text-main); display: flex; align-items: center; gap: 0.5rem; }
+    .theme-toggle { background: var(--card-bg); border: 1px solid var(--card-border); color: var(--text-main); padding: 0.5rem 1rem; border-radius: 6px; cursor: pointer; font-weight: bold; }
+
+    /* LAYOUT */
+    .wrapper { display: flex; flex: 1; }
+    sidebar { width: 260px; background-color: var(--sidebar-bg); border-right: 1px solid var(--card-border); padding: 1.5rem 1rem; }
+    sidebar h3 { font-size: 0.9rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1rem; letter-spacing: 1px; }
+    sidebar ul { list-style: none; }
+    sidebar li { margin-bottom: 0.5rem; }
+    sidebar a { color: var(--text-muted); text-decoration: none; display: block; padding: 0.5rem; border-radius: 4px; font-size: 0.95rem; }
+    sidebar a:hover, sidebar a.active { background-color: var(--card-bg); color: var(--text-main); font-weight: 500; }
+
+    main { flex: 1; padding: 2rem; max-width: 900px; }
+
+    /* INTRO & CARDS */
+    .intro-box { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem; }
+    .intro-box h2 { color: var(--accent); margin-bottom: 0.5rem; }
+
+    /* EXPANDABLE CARDS */
+    details.quest-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 8px; margin-bottom: 1rem; overflow: hidden; }
+    summary { padding: 1rem 1.2rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: space-between; user-select: none; }
+    summary:hover { background-color: rgba(255,255,255,0.02); }
+    .badge { background: var(--primary); color: #fff; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.8rem; margin-right: 0.8rem; }
+
+    .quest-content { padding: 1.2rem; border-top: 1px solid var(--card-border); line-height: 1.6; }
+    .npc-dialogue { background: var(--code-bg); padding: 0.8rem 1rem; border-radius: 6px; border-left: 4px solid var(--accent); margin: 0.8rem 0; font-family: monospace; }
+    .npc-dialogue code { color: var(--accent); font-weight: bold; }
+
+    /* MEDIA PLACEHOLDERS */
+    .media-placeholder { background: var(--code-bg); border: 1px dashed var(--card-border); border-radius: 6px; padding: 1.5rem; text-align: center; color: var(--text-muted); margin: 1rem 0; font-size: 0.9rem; }
+
+    /* NAVIGATION BUTTONS ON TOP OF QUEST */
+    .quick-nav { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .quick-nav a { background: var(--card-bg); border: 1px solid var(--card-border); color: var(--text-main); padding: 0.4rem 0.8rem; border-radius: 4px; text-decoration: none; font-size: 0.85rem; }
+    .quick-nav a:hover { border-color: var(--primary); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🛡️ RubinOT Wiki & Guias</h1>
+    <button class="theme-toggle" onclick="toggleTheme()">🌓 Alternar Tema</button>
+  </header>
+
+  <div class="wrapper">
+    <sidebar>
+      <h3>Categorias</h3>
+      <ul>
+        <li><a href="#intro" class="active">📌 Apresentação</a></li>
+        <li><a href="#wote">🐉 WOTE Quest</a></li>
+        <li><a href="#dicas">💡 Dicas Gerais</a></li>
+      </ul>
+    </sidebar>
+
+    <main>
+      <section id="intro" class="intro-box">
+        <h2>Bem-vindo ao Guia Prático</h2>
+        <p>Este espaço reúne anotações, comandos de NPCs, atalhos de missões e dicas gerais de RubinOT para consulta rápida.</p>
+      </section>
+
+      <section id="wote">
+        <h2 style="margin-bottom: 1rem;">Wrath of the Emperor (WOTE)</h2>
+        
+        <!-- Atalhos rápidos para as missões -->
+        <div class="quick-nav">
+          <a href="#m10">Missão 10</a>
+          <a href="#m11">Missão 11</a>
+          <a href="#m12">Missão 12</a>
+        </div>
+
+        <!-- MISSÃO 10 -->
+        <details class="quest-card" id="m10" open>
+          <summary>
+            <div>
+              <span class="badge">Missão 10</span>
+              <span>A Message of Freedom</span>
+            </div>
+            <span>▼</span>
+          </summary>
+          <div class="quest-content">
+            <p>1. Vá até o NPC <strong>A Sleeping Dragon</strong> e fale a sequência:</p>
+            <div class="npc-dialogue">
+              <code>hi</code> ➔ <code>wayfarer</code> ➔ <code>mission</code> ➔ <code>yes</code>
+            </div>
+            <p>Você receberá o item <em>Spiritual Charm</em>.</p>
+            <br>
+            <p>2. Retorne ao NPC <strong>Zizzle</strong> utilizando o mesmo teleporte ao Sul e peça a missão:</p>
+            <div class="npc-dialogue">
+              <code>hi</code> ➔ <code>mission</code>
+            </div>
+            <p>Você receberá o seu <strong>Replica of the Sceptre</strong>.</p>
+
+            <!-- Espaço reservado para print/vídeo -->
+            <div class="media-placeholder">
+              📷 <em>[Espaço reservado: Imagem do NPC A Sleeping Dragon ou Vídeo da rota]</em>
+              <!-- Exemplo de como colar a imagem quando tiver:
+              <img src="caminho-da-imagem.png" alt="NPC Dragon" style="max-width: 100%;"> -->
+            </div>
+          </div>
+        </details>
+
+        <!-- MISSÃO 11 -->
+        <details class="quest-card" id="m11">
+          <summary>
+            <div>
+              <span class="badge">Missão 11</span>
+              <span>Payback Time</span>
+            </div>
+            <span>▼</span>
+          </summary>
+          <div class="quest-content">
+            <p>Nesta etapa inicia-se o combate contra os guardiões e bosses no salão dos imperadores.</p>
+            <div class="npc-dialogue">
+              <code>hi</code> ➔ <code>mission</code> ➔ <code>yes</code>
+            </div>
+            <p>Siga as orientações do time para derrotar as 4 formas dos imperadores (Scorn, Spite, Fury e Wrath).</p>
+
+            <div class="media-placeholder">
+              🎥 <em>[Espaço reservado: Embed do Vídeo do YouTube da Sala dos Bosses]</em>
+            </div>
+          </div>
+        </details>
+
+        <!-- MISSÃO 12 -->
+        <details class="quest-card" id="m12">
+          <summary>
+            <div>
+              <span class="badge">Missão 12</span>
+              <span>Just Rewards</span>
+            </div>
+            <span>▼</span>
+          </summary>
+          <div class="quest-content">
+            <p>Após a batalha final, reporte ao NPC <strong>Zizzle</strong> e receba as recompensas definitivas:</p>
+            <ul>
+              <li>Wayfarer Outfit completo</li>
+              <li>Acesso liberado para trocas no NPC Chartan</li>
+              <li>Recompensas em moedas e itens da quest</li>
+            </ul>
+
+            <div class="media-placeholder">
+              📷 <em>[Espaço reservado: Print da Sala de Recompensas]</em>
+            </div>
+          </div>
+        </details>
+
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const targetTheme = currentTheme === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', targetTheme);
+    }
+  </script>
+</body>
+</html>
