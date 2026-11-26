@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
@@ -898,7 +899,7 @@
   <header>
     <div class="logo-container">
       <h1>🗡️ RubinOT Noob Wiki</h1>
-      <span class="version-badge">v0.2.4</span>
+      <span class="version-badge">v0.2.5</span>
     </div>
 
     <div class="header-actions">
@@ -920,7 +921,7 @@
       <div class="nav-item">
         <button class="nav-group-btn" type="button" id="nav-dicas" onclick="toggleGroup('dicas', 'dicas')">
           <span class="nav-link-left">
-            <img class="wiki-icon" src="https://www.tibiawiki.com.br/images/4/47/Tome_of_Knowledge.gif" alt="Dicas Gerais">
+            <img class="wiki-icon" src="./icons/Tome_of_Knowledge.gif" alt="Dicas Gerais">
             <span>Dicas Gerais</span>
           </span>
           <span id="arrow-dicas">›</span>
@@ -935,7 +936,7 @@
       <div class="nav-item">
         <button class="nav-group-btn" type="button" id="nav-primeiros-passos" onclick="toggleGroup('primeiros-passos', 'primeiros-passos')">
           <span class="nav-link-left">
-            <img class="wiki-icon" src="https://wiki.rubinot.com/items/global/large-book.gif" alt="Primeiros Passos">
+            <img class="wiki-icon" src="./icons/large-book.gif" alt="Primeiros Passos">
             <span>Primeiros Passos</span>
           </span>
           <span id="arrow-primeiros-passos">▲</span>
@@ -975,7 +976,7 @@
       <div class="nav-item">
         <button class="nav-group-btn" type="button" id="nav-farms" onclick="toggleGroup('farms', 'farms')">
           <span class="nav-link-left">
-            <img class="wiki-icon" src="https://www.tibiawiki.com.br/images/b/b0/Gold_Coin.gif" alt="Farms">
+            <img class="wiki-icon" src="./icons/Gold_Coin.gif" alt="Farms">
             <span>Farms</span>
           </span>
           <span id="arrow-farms">▲</span>
@@ -989,7 +990,7 @@
       <div class="nav-item">
         <button class="nav-group-btn" type="button" id="nav-quests" onclick="toggleGroup('quests', 'quests')">
           <span class="nav-link-left">
-            <img class="wiki-icon" src="https://www.tibiawiki.com.br/images/b/b1/Chest_of_Abundance.gif" alt="Quests">
+            <img class="wiki-icon" src="./icons/Chest_of_Abundance.gif" alt="Quests">
             <span>Quests</span>
           </span>
           <span id="arrow-quests">▲</span>
@@ -1004,7 +1005,7 @@
       <div class="nav-item">
         <button class="nav-group-btn" type="button" id="nav-equips" onclick="toggleGroup('equips', 'equips')">
           <span class="nav-link-left">
-            <img class="wiki-icon equips-cycled-icon" src="https://www.tibiawiki.com.br/images/a/a2/Chopper_of_Destruction.gif" alt="Equips">
+            <img class="wiki-icon equips-cycled-icon" src="./icons/Chopper_of_Destruction.gif" alt="Equips">
             <span>Equips</span>
           </span>
           <span id="arrow-equips">▲</span>
@@ -1036,11 +1037,11 @@
 
           <div class="grid-categories">
             <div class="cat-card" onclick="navigateTo('dicas')">
-              <span class="cat-emoji"><img class="wiki-icon-lg" src="https://www.tibiawiki.com.br/images/4/47/Tome_of_Knowledge.gif" alt="Dicas Gerais"></span>
+              <span class="cat-emoji"><img class="wiki-icon-lg" src="./icons/Tome_of_Knowledge.gif" alt="Dicas Gerais"></span>
               <strong>Dicas Gerais</strong><small>Comandos & Mecânicas</small>
             </div>
             <div class="cat-card" onclick="navigateTo('primeiros-passos')">
-              <span class="cat-emoji"><img class="wiki-icon-lg" src="https://wiki.rubinot.com/items/global/large-book.gif" alt="Primeiros Passos"></span>
+              <span class="cat-emoji"><img class="wiki-icon-lg" src="./icons/large-book.gif" alt="Primeiros Passos"></span>
               <strong>Primeiros Passos</strong><small>Client & Rotina</small>
             </div>
             <div class="cat-card" onclick="navigateTo('helper')">
@@ -1052,15 +1053,15 @@
               <strong>Hunts</strong><small>Por Vocação & Level</small>
             </div>
             <div class="cat-card" onclick="navigateTo('farms')">
-              <span class="cat-emoji"><img class="wiki-icon-lg" src="https://www.tibiawiki.com.br/images/b/b0/Gold_Coin.gif" alt="Farms"></span>
+              <span class="cat-emoji"><img class="wiki-icon-lg" src="./icons/Gold_Coin.gif" alt="Farms"></span>
               <strong>Farms</strong><small>Lucro & Imbuements</small>
             </div>
             <div class="cat-card" onclick="navigateTo('quests')">
-              <span class="cat-emoji"><img class="wiki-icon-lg" src="https://www.tibiawiki.com.br/images/b/b1/Chest_of_Abundance.gif" alt="Quests"></span>
+              <span class="cat-emoji"><img class="wiki-icon-lg" src="./icons/Chest_of_Abundance.gif" alt="Quests"></span>
               <strong>Quests</strong><small>WOTE & Acessos</small>
             </div>
             <div class="cat-card" onclick="navigateTo('equips')">
-              <span class="cat-emoji"><img class="wiki-icon-lg equips-cycled-icon" src="https://www.tibiawiki.com.br/images/a/a2/Chopper_of_Destruction.gif" alt="Equips"></span>
+              <span class="cat-emoji"><img class="wiki-icon-lg equips-cycled-icon" src="./icons/Chopper_of_Destruction.gif" alt="Equips"></span>
               <strong>Equips</strong><small>Sets por Faixa</small>
             </div>
           </div>
@@ -1073,12 +1074,12 @@
             <button class="mini-link-btn" type="button" onclick="navigateTo('hunts')">Abrir Hunts →</button>
           </div>
           <div class="info-card searchable">
-            <h3><img class="wiki-icon" src="https://www.tibiawiki.com.br/images/b/b0/Gold_Coin.gif" alt="Farms"> Farms & Lucro</h3>
+            <h3><img class="wiki-icon" src="./icons/Gold_Coin.gif" alt="Farms"> Farms & Lucro</h3>
             <p>Organize rotas de <strong>imbuement items</strong>, criaturas rentáveis e reposição de supplies para manter o saldo positivo.</p>
             <button class="mini-link-btn" type="button" onclick="navigateTo('farms')">Abrir Farms →</button>
           </div>
           <div class="info-card searchable">
-            <h3><img class="wiki-icon" src="https://www.tibiawiki.com.br/images/b/b1/Chest_of_Abundance.gif" alt="Quests"> Wrath of the Emperor (WOTE)</h3>
+            <h3><img class="wiki-icon" src="./icons/Chest_of_Abundance.gif" alt="Quests"> Wrath of the Emperor (WOTE)</h3>
             <p>Passo a passo direto das missões finais, falas com NPCs, dicas por vocação e alertas de pontos críticos.</p>
             <button class="mini-link-btn" type="button" onclick="navigateTo('quests', 'q-wote')">Ver WOTE →</button>
           </div>
@@ -1088,7 +1089,7 @@
       <!-- DICAS GERAIS -->
       <div id="page-dicas" class="page-section">
         <h2 style="margin-bottom: 0.8rem; font-size: 1.1rem; color: var(--accent-purple); display: flex; align-items: center; gap: 0.45rem;">
-          <img class="wiki-icon" src="https://www.tibiawiki.com.br/images/4/47/Tome_of_Knowledge.gif" alt="Dicas Gerais">
+          <img class="wiki-icon" src="./icons/Tome_of_Knowledge.gif" alt="Dicas Gerais">
           <span>Dicas Gerais & Mecânicas</span>
         </h2>
 
@@ -1155,7 +1156,7 @@
       <!-- PRIMEIROS PASSOS -->
       <div id="page-primeiros-passos" class="page-section">
         <h2 style="margin-bottom: 0.8rem; font-size: 1.1rem; color: var(--accent-purple); display: flex; align-items: center; gap: 0.45rem;">
-          <img class="wiki-icon" src="https://wiki.rubinot.com/items/global/large-book.gif" alt="Primeiros Passos">
+          <img class="wiki-icon" src="./icons/large-book.gif" alt="Primeiros Passos">
           <span>Primeiros Passos</span>
         </h2>
 
@@ -1261,7 +1262,7 @@
       <!-- FARMS -->
       <div id="page-farms" class="page-section">
         <h2 style="margin-bottom: 0.8rem; font-size: 1.1rem; color: var(--accent-purple); display: flex; align-items: center; gap: 0.45rem;">
-          <img class="wiki-icon" src="https://www.tibiawiki.com.br/images/b/b0/Gold_Coin.gif" alt="Farms">
+          <img class="wiki-icon" src="./icons/Gold_Coin.gif" alt="Farms">
           <span>Farms & Gold Making</span>
         </h2>
 
@@ -1310,7 +1311,7 @@
       <!-- QUESTS -->
       <div id="page-quests" class="page-section">
         <h2 style="margin-bottom: 0.8rem; font-size: 1.1rem; color: var(--accent-purple); display: flex; align-items: center; gap: 0.45rem;">
-          <img class="wiki-icon" src="https://www.tibiawiki.com.br/images/b/b1/Chest_of_Abundance.gif" alt="Quests">
+          <img class="wiki-icon" src="./icons/Chest_of_Abundance.gif" alt="Quests">
           <span>Quests & Acessos</span>
         </h2>
 
@@ -1402,7 +1403,7 @@
       <!-- EQUIPS -->
       <div id="page-equips" class="page-section">
         <h2 style="margin-bottom: 0.35rem; font-size: 1.1rem; color: var(--accent-purple); display: flex; align-items: center; gap: 0.45rem;">
-          <img class="wiki-icon equips-cycled-icon" src="https://www.tibiawiki.com.br/images/a/a2/Chopper_of_Destruction.gif" alt="Equips">
+          <img class="wiki-icon equips-cycled-icon" src="./icons/Chopper_of_Destruction.gif" alt="Equips">
           <span>Equips por Vocação & Level</span>
         </h2>
         <p style="color: var(--text-muted); font-size: 0.86rem;">Escolha o card da vocação e a faixa de level para alternar entre os cards de equipamentos e proteções.</p>
@@ -1438,7 +1439,7 @@
       <a href="https://rubinot.com.br/" target="_blank" rel="noopener noreferrer">RubinOT</a>
     </div>
     <button class="footer-sign-btn" type="button" onclick="openContactModal()" title="Clique para ver informações de contato">
-      <strong>Rubinoob ™</strong> • Criado por <strong>Renê Andrade</strong> — RubinOT Noob Wiki v0.2.4
+      <strong>Rubinoob ™</strong> • Criado por <strong>Renê Andrade</strong> — RubinOT Noob Wiki v0.2.5
     </button>
   </footer>
 
@@ -1449,7 +1450,7 @@
         <h3 id="contactModalTitle">Contato — Rubinoob ™</h3>
         <button class="contact-close-btn" type="button" onclick="closeContactModal()">✕</button>
       </div>
-      <p>Projeto criado por <strong>Renê Andrade</strong> para o <strong>RubinOT Noob Wiki v0.2.4</strong>.</p>
+      <p>Projeto criado por <strong>Renê Andrade</strong> para o <strong>RubinOT Noob Wiki v0.2.5</strong>.</p>
       <div class="contact-email-box">
         <span id="contactEmailText">rene.aandrde@gmail.com</span>
         <button class="copy-email-btn" type="button" id="copyEmailBtn" onclick="copyContactEmail()">Copiar</button>
@@ -1465,9 +1466,9 @@
     };
 
     const equipsCycleIcons = [
-      'https://www.tibiawiki.com.br/images/a/a2/Chopper_of_Destruction.gif',
-      'https://www.tibiawiki.com.br/images/0/01/Bow_of_Destruction.gif',
-      'https://www.tibiawiki.com.br/images/7/78/Wand_of_Destruction.gif'
+      './icons/Chopper_of_Destruction.gif',
+      './icons/Bow_of_Destruction.gif',
+      './icons/Wand_of_Destruction.gif'
     ];
     let equipsIconIndex = 0;
 
