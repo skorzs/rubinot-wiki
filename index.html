@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RubinOT Noob Wiki v0.2.5</title>
-  <style>
+  <script type="text/javascript" src="https://gc.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=tGp1fPS2yN-6Bqwdwq5qSdMS-L3stBp_xEq_k-99Aq1NNtE3TZ_FGAZhYc_mUUKRd8lmRfs1c0GAEnL1n71tku15zvd1CoORlJzZ-jPBFcH1uckkrL_I2w53Qeev_YoxUa9TdY9fgWOdiZS_TZOQXx9EYsy610kNGOO6jwZkUHhOU8-XXrJ6zxFHfIt-aDDprAftmadES5lMStYOxI-SKs6HtFD0KwUGxfhcaHXJmogYw8aIY0uBFz9fvQpxXc01znYtrhdUuFb81lufP89Yli_UWRwSdkPYeMa-SmvgTpKiiY7t-Xad82H9xWkuePFO" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://gc.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jb250cmlidXRpb24udXNlcmNvbnRlbnQuZ29vZ2xlLmNvbS9kb3dubG9hZD9jPUNneGlZWEprWDNOMGIzSmhaMlVTVUJJTmNtVnpjRzl1YzJWZlpHRjBZUm9fQ2pCbE5ERXdNek0xTkRObVpUUmpNbVppTURBd05qWXhZbU00T0RZNE5tSmpOREE0TkRRd01HTTFNbVV3TURnNE9EUVNDeElIRU12R2pKVEJFUmdCJmZpbGVuYW1lPWluZGV4Lmh0bWwmb3BpPTEwMzEzNTA1MA"/><style>
     :root {
       --bg-color: #0b0c10;
       --sidebar-bg: #10121a;
@@ -16,6 +16,7 @@
       --accent-purple: #8b5cf6;
       --accent-blue: #3b82f6;
       --accent-gold: #eab308;
+      --accent-green: #10b981;
       --accent-red: #991b1b;
       --accent-red-bright: #ef4444;
 
@@ -37,6 +38,7 @@
       --accent-purple: #6d28d9;
       --accent-blue: #2563eb;
       --accent-gold: #ca8a04;
+      --accent-green: #059669;
       --accent-red: #b91c1c;
       --accent-red-bright: #dc2626;
 
@@ -575,6 +577,11 @@
       font-weight: 700;
     }
 
+    .badge.purple {
+      background: linear-gradient(135deg, #7c3aed, #8b5cf6);
+      color: #fff;
+    }
+
     .badge.gold {
       background: linear-gradient(135deg, #ca8a04, #eab308);
       color: #111827;
@@ -587,6 +594,11 @@
 
     .badge.green {
       background: linear-gradient(135deg, #059669, #10b981);
+      color: #fff;
+    }
+
+    .badge.red {
+      background: linear-gradient(135deg, #b91c1c, #ef4444);
       color: #fff;
     }
 
@@ -712,6 +724,11 @@
       transform: translateY(-2px);
     }
 
+    .config-img-card.border-purple { border-top: 3px solid var(--accent-purple); }
+    .config-img-card.border-blue { border-top: 3px solid var(--accent-blue); }
+    .config-img-card.border-gold { border-top: 3px solid var(--accent-gold); }
+    .config-img-card.border-red { border-top: 3px solid var(--accent-red-bright); }
+
     .config-img-wrapper {
       position: relative;
       background: #000;
@@ -731,7 +748,7 @@
     .img-hover-overlay {
       position: absolute;
       inset: 0;
-      background: rgba(0, 0, 0, 0.4);
+      background: rgba(0, 0, 0, 0.45);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -759,6 +776,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 0.4rem;
     }
 
     .config-img-info p {
@@ -767,16 +785,30 @@
       line-height: 1.45;
     }
 
+    .fn-highlights {
+      list-style: none;
+      margin-top: 0.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+    }
+
+    .fn-highlights li strong {
+      color: var(--text-main);
+    }
+
     /* LEGENDA COLORIDA DE FUNÇÕES */
     .feature-legend {
       background: var(--code-bg);
       border: 1px solid var(--card-border);
       border-radius: 8px;
       padding: 0.85rem;
-      margin: 1rem 0;
+      margin: 0.85rem 0 1rem;
       display: flex;
       flex-wrap: wrap;
-      gap: 0.8rem;
+      gap: 0.85rem;
     }
 
     .legend-item {
@@ -790,6 +822,7 @@
       width: 10px;
       height: 10px;
       border-radius: 50%;
+      flex-shrink: 0;
     }
 
     .legend-dot.purple { background: var(--accent-purple); box-shadow: 0 0 6px var(--glow-purple); }
@@ -994,7 +1027,6 @@
       flex-shrink: 0;
     }
 
-    /* Modal de Imagem Ampliada */
     .image-modal-content {
       position: relative;
       max-width: 90vw;
@@ -1008,7 +1040,7 @@
       max-width: 100%;
       max-height: 80vh;
       border-radius: 6px;
-      box-shadow: 0 0 20px rgba(0,0,0,0.8);
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
       border: 1px solid var(--card-border);
     }
 
@@ -1181,7 +1213,7 @@
       <div id="page-home" class="page-section active">
         <section class="intro-box searchable">
           <h2>A Jornada de Rubinoob</h2>
-          <p>Espaço dedicado a atalhos, rotas, configurações do client e atalhos práticos no RubinOT. Organizado com guias visuais e cards explicativos para acelerar a sua gameplay.</p>
+          <p>Espaço dedicado a atalhos, rotas, configurações do client e comandos práticos no RubinOT. Organizado com guias visuais e cards explicativos para acelerar a sua gameplay.</p>
 
           <div class="grid-categories">
             <div class="cat-card" onclick="navigateTo('dicas')">
@@ -1303,92 +1335,120 @@
 
       <!-- PRIMEIROS PASSOS -->
       <div id="page-primeiros-passos" class="page-section">
-        <h2 style="margin-bottom: 0.8rem; font-size: 1.1rem; color: var(--accent-purple); display: flex; align-items: center; gap: 0.45rem;">
+        <h2 style="margin-bottom: 0.5rem; font-size: 1.1rem; color: var(--accent-purple); display: flex; align-items: center; gap: 0.45rem;">
           <img class="wiki-icon" src="./icons/large-book.gif" alt="Primeiros Passos">
           <span>Primeiros Passos & Guia de Client</span>
         </h2>
+        <p style="color: var(--text-muted); font-size: 0.86rem; margin-bottom: 0.4rem;">
+          As capturas de menus de hotkeys repetidas (<code>console_menu.png</code>, <code>cyclopedia_hk_menu.png</code> e <code>game_window_menu.png</code>) foram consolidadas no guia de atalhos para evitar redundância. Clique em qualquer imagem para ampliar.
+        </p>
 
         <!-- LEGENDA COLORIDA -->
         <div class="feature-legend">
-          <div class="legend-item"><span class="legend-dot purple"></span> <strong>Roxo:</strong> Atalhos de Controle & Hotkeys</div>
-          <div class="legend-item"><span class="legend-dot blue"></span> <strong>Azul:</strong> Navegação & Interfaces do Client</div>
-          <div class="legend-item"><span class="legend-dot gold"></span> <strong>Dourado:</strong> Ordenação & Filtros da Battle List</div>
-          <div class="legend-item"><span class="legend-dot red"></span> <strong>Vermelho:</strong> Alertas & Prevenções do Helper</div>
+          <div class="legend-item"><span class="legend-dot purple"></span> <strong>Roxo:</strong> Controles, Mouse & Hotkeys Globais</div>
+          <div class="legend-item"><span class="legend-dot blue"></span> <strong>Azul:</strong> Interface, Action Bars & Atalhos de Janelas</div>
+          <div class="legend-item"><span class="legend-dot gold"></span> <strong>Dourado:</strong> Filtros & Ordenação da Battle List</div>
+          <div class="legend-item"><span class="legend-dot red"></span> <strong>Vermelho:</strong> Alertas, Segurança & Prevenções</div>
         </div>
 
         <details class="quest-card searchable" id="pp-config" open>
           <summary>
-            <div class="summary-left"><span class="badge">Passo 1</span><span>Configurações do Mouse & Presets Globais</span></div>
+            <div class="summary-left"><span class="badge purple">Passo 1</span><span>Configurações do Mouse & Presets Globais</span></div>
             <span>▼</span>
           </summary>
           <div class="quest-content">
-            <p>Ajuste o modo de controle do mouse e organize seus presets de hotkeys globais para caça com atalhos de Quick Loot.</p>
+            <p>Ajuste o modo de controle do mouse e organize seus presets de hotkeys globais para caça rápida com atalhos de Quick Loot e busca direta.</p>
 
             <div class="img-grid-gallery">
-              <div class="config-img-card">
-                <div class="config-img-wrapper" onclick="openImageModal('./classic-ctrl.png', 'Mouse & Controles Clássicos (Classic Controls)')">
-                  <img src="./classic-ctrl.png" alt="Mouse e Controles Clássicos">
+              <div class="config-img-card border-purple">
+                <div class="config-img-wrapper" onclick="openImageModal('./icons/classic-ctrl.png', 'Mouse & Controles Clássicos (Classic Controls)')">
+                  <img src="./icons/classic-ctrl.png" alt="Mouse e Controles Clássicos">
                   <div class="img-hover-overlay">🔍 Ampliar Imagem</div>
                 </div>
                 <div class="config-img-info">
                   <h4>Classic Controls <span class="badge purple">Controles</span></h4>
-                  <p>Mantenha ativado o preset <strong>Classic Controls</strong> para walk com clique esquerdo no chão e Use/Attack rápido com botão direito na criatura.</p>
+                  <p>Configuração de mouse e teclado focada em agilidade sem perda de precisão.</p>
+                  <ul class="fn-highlights">
+                    <li>🟣 <strong>Preset Classic Controls:</strong> Walk com clique esquerdo e Use/Attack com botão direito.</li>
+                    <li>🟣 <strong>Loot: Right:</strong> Quick Loot rápido clicando com o botão direito no corpo.</li>
+                    <li>🟣 <strong>Keyboard Delay:</strong> Ajuste padrão de 250 ms ou menor conforme preferência.</li>
+                    <li>🟣 <strong>Movement:</strong> Rotação com Ctrl e virar para a direção do movimento.</li>
+                  </ul>
                 </div>
               </div>
 
-              <div class="config-img-card">
-                <div class="config-img-wrapper" onclick="openImageModal('./general_hks_preset_menu.png', 'Menu de Hotkeys & Presets Globais')">
-                  <img src="./general_hks_preset_menu.png" alt="Presets de Hotkeys Globais">
+              <div class="config-img-card border-purple">
+                <div class="config-img-wrapper" onclick="openImageModal('./icons/general_hks_preset_menu.png', 'Menu de Hotkeys & Presets Globais')">
+                  <img src="./icons/general_hks_preset_menu.png" alt="Presets de Hotkeys Globais">
                   <div class="img-hover-overlay">🔍 Ampliar Imagem</div>
                 </div>
                 <div class="config-img-info">
                   <h4>Hotkeys & Presets <span class="badge purple">Hotkeys</span></h4>
-                  <p>Crie presets personalizados de atalhos. Mapeie o <strong>Quick Loot</strong> (ex: tecla <code>F</code>) e selecione o modo <em>Chat Mode Off</em> para andar nas teclas WASD.</p>
+                  <p>Gerenciamento de perfis de teclas (ex: <em>Hinmeru</em>) com troca automática e busca filtrada.</p>
+                  <ul class="fn-highlights">
+                    <li>🟣 <strong>Hotkey Preset:</strong> Crie, copie ou renomeie presets por personagem ou estilo.</li>
+                    <li>🟣 <strong>Chat Mode Off:</strong> Permite andar com WASD sem abrir texto acidentalmente.</li>
+                    <li>🟣 <strong>Search ("loot"):</strong> Filtra ações de <em>Quick Loot Nearby Corpses</em> (ex: tecla <code>F</code>) e Loot Analyser.</li>
+                  </ul>
                 </div>
               </div>
             </div>
           </div>
         </details>
 
-        <details class="quest-card searchable" id="pp-client">
+        <details class="quest-card searchable" id="pp-client" open>
           <summary>
             <div class="summary-left"><span class="badge blue">Passo 2</span><span>Interface, Action Bars & Battle List</span></div>
             <span>▼</span>
           </summary>
           <div class="quest-content">
-            <p>Domine a interface do client configurando as Action Bars, atalhos de menus de sistema e os filtros avançados da Battle List.</p>
+            <p>Domine a interface do client configurando as Action Bars, atalhos de menus de sistema e os filtros da Battle List.</p>
 
             <div class="img-grid-gallery">
-              <div class="config-img-card">
-                <div class="config-img-wrapper" onclick="openImageModal('./action_bars_menu.png', 'Configuração de Action Bars & Atalhos')">
-                  <img src="./action_bars_menu.png" alt="Action Bars">
+              <div class="config-img-card border-blue">
+                <div class="config-img-wrapper" onclick="openImageModal('./icons/action_bars_menu.png', 'Configuração de Action Bars & Atalhos')">
+                  <img src="./icons/action_bars_menu.png" alt="Action Bars">
                   <div class="img-hover-overlay">🔍 Ampliar Imagem</div>
                 </div>
                 <div class="config-img-info">
-                  <h4>Action Bars & Atalhos <span class="badge blue">Interface</span></h4>
-                  <p>Configure as barras de ação adicionais para monitorar cooldowns de magias de ataque, potes e utilitários em tela cheia.</p>
+                  <h4>Action Bars & Menus <span class="badge blue">Interface</span></h4>
+                  <p>Central de opções do client (<em>Controls, Interface, Graphics, Sound, Recordings, Misc</em>) e atalhos de ação.</p>
+                  <ul class="fn-highlights">
+                    <li>🔵 <strong>Menu Lateral:</strong> Acesso rápido a Action Bar Hotkeys, Custom Hotkeys e Interface.</li>
+                    <li>🔵 <strong>Busca de Atalhos:</strong> Localize rapidamente ações de canais, loot e janelas do sistema.</li>
+                    <li>🔵 <strong>Exportar/Importar:</strong> Use os botões inferiores para salvar ou restaurar configurações.</li>
+                  </ul>
                 </div>
               </div>
 
-              <div class="config-img-card">
-                <div class="config-img-wrapper" onclick="openImageModal('./battle_list_buttons.png', 'Filtros de Alvos da Battle List')">
-                  <img src="./battle_list_buttons.png" alt="Botões da Battle List">
+              <div class="config-img-card border-gold">
+                <div class="config-img-wrapper" onclick="openImageModal('./icons/battle_list_buttons.png', 'Filtros de Alvos da Battle List')">
+                  <img src="./icons/battle_list_buttons.png" alt="Botões da Battle List">
                   <div class="img-hover-overlay">🔍 Ampliar Imagem</div>
                 </div>
                 <div class="config-img-info">
-                  <h4>Filtros da Battle List <span class="badge gold">Filtros</span></h4>
-                  <p>Filtre alvos por ícones: ative/desative a exibição de jogadores de party, monstros neutros, skulls ou NPCs para focar apenas nas criaturas da hunt.</p>
+                  <h4>Filtros da Battle List <span class="badge gold">Battle List</span></h4>
+                  <p>Botões de filtragem para limpar ruído visual e focar no alvo certo durante a caçada.</p>
+                  <ul class="fn-highlights">
+                    <li>🟡 <strong>Ícones de Filtro:</strong> Alterne players, party, NPCs, skulls e tipos de criaturas.</li>
+                    <li>🟡 <strong>Controles da Janela:</strong> Trancar posição (cadeado), minimizar ou abrir opções.</li>
+                  </ul>
                 </div>
               </div>
 
-              <div class="config-img-card">
-                <div class="config-img-wrapper" onclick="openImageModal('./battle_list_configs.png', 'Ordenação da Battle List')">
-                  <img src="./battle_list_configs.png" alt="Opções da Battle List">
+              <div class="config-img-card border-gold">
+                <div class="config-img-wrapper" onclick="openImageModal('./icons/battle_list_configs.png', 'Ordenação da Battle List')">
+                  <img src="./icons/battle_list_configs.png" alt="Opções da Battle List">
                   <div class="img-hover-overlay">🔍 Ampliar Imagem</div>
                 </div>
                 <div class="config-img-info">
-                  <h4>Ordenação de Alvos <span class="badge gold">Battle List</span></h4>
-                  <p>Marque <strong>Sort Ascending by Distance</strong> para atacar primeiro as criaturas mais próximas do seu personagem no respawn.</p>
+                  <h4>Ordenação de Alvos <span class="badge gold">Ordenação</span></h4>
+                  <p>Defina como os alvos são organizados na lista de batalha e abra lista secundária.</p>
+                  <ul class="fn-highlights">
+                    <li>🟡 <strong>Sort Ascending by Distance:</strong> Prioriza criaturas mais próximas do personagem.</li>
+                    <li>🟡 <strong>Outras Ordens:</strong> Ordene por Display Time, Hit Points (vida) ou Name.</li>
+                    <li>🟡 <strong>Open secondary battle list:</strong> Útil para monitorar alvos secundários ou bosses.</li>
+                  </ul>
                 </div>
               </div>
             </div>
@@ -1444,35 +1504,44 @@
           </div>
         </details>
 
-        <!-- NOVO CARD: POSTURAS HELPER POR VOCAÇÃO -->
-        <details class="quest-card searchable" id="helper-posturas">
+        <details class="quest-card searchable" id="helper-posturas" open>
           <summary>
             <div class="summary-left"><span class="badge gold">RTCaster</span><span>Posturas & Cura por Vocação (EK e ED)</span></div>
             <span>▼</span>
           </summary>
           <div class="quest-content">
-            <p>Veja exemplos práticos de como configurar as prioridades de magias de cura, porcentagens de mana e posturas de combate do Helper conforme a sua vocação.</p>
+            <p>Exemplos visuais de configuração de prioridades, percentuais de mana, funções automáticas e posturas no RTCaster / Helper.</p>
 
             <div class="img-grid-gallery">
-              <div class="config-img-card">
-                <div class="config-img-wrapper" onclick="openImageModal('./helper_postura_EK.png', 'Configuração do Helper / Postura para Elite Knight (EK)')">
-                  <img src="./helper_postura_EK.png" alt="Helper EK">
+              <div class="config-img-card border-purple">
+                <div class="config-img-wrapper" onclick="openImageModal('./icons/helper_postura_EK.png', 'Configuração do Helper / Postura para Elite Knight (EK)')">
+                  <img src="./icons/helper_postura_EK.png" alt="Helper EK">
                   <div class="img-hover-overlay">🔍 Ampliar Imagem</div>
                 </div>
                 <div class="config-img-info">
                   <h4>Helper - Elite Knight (EK) <span class="badge purple">Sustain</span></h4>
-                  <p>Prioridade de cura forte com % de mana calculada, <strong>Auto Haste</strong> ativado, auto-eat de food e postura ofensiva/defensiva ajustada para puxar salas cheias.</p>
+                  <p>Preset focado em rotação ofensiva/defensiva, prioridades de magia e sustain em caçadas.</p>
+                  <ul class="fn-highlights">
+                    <li>🟣 <strong>Magia / Mana % / Prioridade:</strong> Define limiar de mana, quantidade de criaturas e ordem (1º a 7º).</li>
+                    <li>🔴 <strong>Funções & Caçada:</strong> Comer automaticamente, reconexão automática, troca de gold e esfolar corpos.</li>
+                    <li>🟡 <strong>Postura & Targeting:</strong> Virar para o alvo, combo em ordem de prioridade, hotkey com prioridade e Auto target.</li>
+                  </ul>
                 </div>
               </div>
 
-              <div class="config-img-card">
-                <div class="config-img-wrapper" onclick="openImageModal('./helper_postura_ED.png', 'Configuração do Helper / Postura para Elder Druid (ED)')">
-                  <img src="./helper_postura_ED.png" alt="Helper ED">
+              <div class="config-img-card border-blue">
+                <div class="config-img-wrapper" onclick="openImageModal('./icons/helper_postura_ED.png', 'Configuração do Helper / Postura para Elder Druid (ED)')">
+                  <img src="./icons/helper_postura_ED.png" alt="Helper ED">
                   <div class="img-hover-overlay">🔍 Ampliar Imagem</div>
                 </div>
                 <div class="config-img-info">
                   <h4>Helper - Elder Druid (ED) <span class="badge blue">Suporte</span></h4>
-                  <p>Foco na prioridade de curar o blocker (SIO), manutenção de SIO/Cura em área, postura recuada para evitar colar nos alvos e automação de re-conexão.</p>
+                  <p>Preset ajustado para controle de mana, posturas de movimentação e segurança em hunts.</p>
+                  <ul class="fn-highlights">
+                    <li>🔵 <strong>Movimento:</strong> Auto haste e opção de usar também em PZ.</li>
+                    <li>🔴 <strong>Funções:</strong> Comer automaticamente, reconexão automática e troca de gold.</li>
+                    <li>🟡 <strong>Postura:</strong> Posicionamento e regras de Auto target / Shooter helper.</li>
+                  </ul>
                 </div>
               </div>
             </div>
@@ -1740,7 +1809,6 @@
       if (e.target.id === 'contactModalBackdrop') closeContactModal();
     }
 
-    /* LIGHTBOX DE IMAGENS DO CLIENT */
     function openImageModal(src, caption) {
       const modal = document.getElementById('imageModalBackdrop');
       const img = document.getElementById('modalExpandedImg');
